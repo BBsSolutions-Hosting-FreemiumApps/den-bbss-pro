@@ -1,0 +1,315 @@
+/* ==========================================================================
+   De Narrentiefjes — style.css
+   Platte CSS, geen framework. Kleuren, lettertypes en afronding komen
+   rechtstreeks uit het Figma-design (de variabelen hieronder).
+   ========================================================================== */
+
+:root {
+  /* Kleuren uit het design */
+  --bg: #ffffff;            /* witte secties */
+  --mint: #eaf4f4;          /* lichtgroene secties (Over ons, Liedteksten, Contact) */
+  --card: #f4fafa;          /* kaarten */
+  --fg: #1a2e2e;            /* tekstkleur */
+  --primary: #2e6b6b;       /* teal: koppen, knoppen, links */
+  --primary-dark: #275c5c;
+  --secondary: #c8e6e6;
+  --muted: #b2d8d8;         /* lichte randen */
+  --accent: #7fb5b5;
+  --input-bg: #d8eeee;      /* invulvelden */
+  --border: rgba(26, 46, 46, .15);
+  --danger: #b84a3c;        /* sterretje bij verplichte velden */
+  --blue: #2563eb;          /* accentbalkje bij de rol van Ferenc/Robbert */
+
+  /* Agenda-widget kleuren */
+  --agenda-green-1: #5c9b3b;
+  --agenda-green-2: #2d8a3e;
+  --agenda-blue: #1a4fa3;
+  --agenda-yellow: #ffe600;
+  --agenda-red: #c81e1e;
+
+  --radius: .625rem;
+  --radius-lg: 1rem;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px -1px rgba(0, 0, 0, .1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, .25);
+
+  /* Lettertypes */
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-script: "Dancing Script", "Brush Script MT", cursive;   /* koppen */
+  --font-serif: Georgia, "Times New Roman", Times, serif;         /* liedteksten */
+}
+
+/* ---------- Basis ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--primary); }
+p { margin: 0 0 1rem; }
+h1, h2, h3, h4 { font-family: var(--font-script); line-height: 1.3; color: var(--primary); margin: 0; }
+ul.list-plain { list-style: none; margin: 0; padding: 0; }
+.center { text-align: center; }
+.muted { color: #666; }
+.icon { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 100; background: #fff; color: var(--primary); padding: .5rem .75rem; border-radius: var(--radius); }
+
+/* Breedtes */
+.container { max-width: 1456px; margin: 0 auto; padding: 0 28px; }
+.narrow { max-width: 896px; margin: 0 auto; }
+
+/* Secties */
+main > section { padding: 80px 0; }
+.section--mint { background: var(--mint); }
+[id] { scroll-margin-top: 7rem; }       /* ruimte voor de vaste navigatie */
+
+/* Koppen met streep eronder (zoals "Over ons", "Blog", "Winkel") */
+.section-title {
+  display: table;                        /* krimpt tot de tekstbreedte, zodat de streep precies zo breed is als de tekst */
+  margin: 0 auto 1.5rem;
+  font-size: 3.5rem;
+  font-weight: 600;
+  text-align: center;
+  padding-bottom: .15rem;
+  border-bottom: 3px solid var(--primary);
+}
+.section-sub { text-align: center; color: var(--primary); font-size: 1.25rem; margin: 0 0 3rem; }
+
+/* ---------- Placeholder-markering (verwijder class "todo" zodra ingevuld) ---------- */
+.todo { outline: 2px dashed var(--danger); outline-offset: 6px; border-radius: 4px; color: var(--danger); }
+
+/* ---------- Navigatie ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(244, 250, 250, .95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; min-height: 88px; padding-top: .5rem; padding-bottom: .5rem; }
+.brand {
+  display: inline-flex; align-items: center; gap: .75rem; text-decoration: none;
+  font-family: var(--font-script); font-weight: 700; font-size: 1.75rem; color: var(--primary);
+}
+.brand img { width: 56px; height: 56px; border-radius: 50%; }
+.nav-links { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+.nav-links a {
+  display: inline-block; text-decoration: none; font-weight: 500; color: var(--fg);
+  padding: .4rem 0; border-bottom: 2px solid transparent;
+}
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--primary); border-color: var(--primary); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 48px 0 80px; background: var(--bg); }
+.hero-title { font-size: 3rem; font-weight: 700; text-align: center; line-height: 1.1; }
+.hero-tagline { text-align: center; color: var(--primary); font-weight: 700; font-size: 1.5rem; margin: 0 0 1.5rem; }
+.hero-text { font-size: 1.25rem; line-height: 1.7; margin: 0 0 2.5rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .75rem;
+  background: var(--primary); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 1.25rem; padding: 1.1rem 1.75rem;
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: background .2s;
+}
+.btn:hover { background: var(--primary-dark); }
+.hero-figure {
+  margin: 3.5rem 0 0; border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-2xl); border: 4px solid #fff;
+}
+.hero-figure img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+
+/* ---------- Over ons ---------- */
+.about-text { font-size: 1.25rem; line-height: 1.7; }
+.about-text .quote { font-style: italic; }
+.about-text .genoeg { font-weight: 700; margin: 0 0 1rem; }
+.about-text .shout { font-weight: 700; color: var(--primary); }
+.about-text .signed { color: var(--primary); }
+
+.card { background: var(--card); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+
+.members { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+.member > img { width: 100%; aspect-ratio: 10 / 9; object-fit: cover; }
+.member-body { padding: 2rem 1.75rem; font-size: 1.125rem; line-height: 1.6; }
+.member h3 { font-size: 1.75rem; font-weight: 600; margin-bottom: .6rem; }
+.role {
+  display: inline-block; border-left: 3px solid var(--blue); padding-left: .75rem;
+  text-transform: uppercase; letter-spacing: .05em; color: var(--primary);
+  font-size: .95rem; margin: 0 0 1rem;
+}
+
+/* "Lees meer" zonder JavaScript */
+.lees-meer summary {
+  display: inline; cursor: pointer; list-style: none;
+  color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
+.lees-meer summary::-webkit-details-marker { display: none; }
+.lees-meer[open] summary { display: block; margin-bottom: .75rem; }
+.lees-meer--center { text-align: center; margin-top: 1.5rem; }
+.lees-meer--center[open] p { text-align: left; }
+
+/* ---------- Video's (YouTube-look) ---------- */
+#playlist { padding-top: 40px; }
+.yt-header { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 1.25rem 0; border-bottom: 1px solid #e5e5e5; }
+.yt-avatar { width: 84px; height: 84px; border-radius: 50%; }
+.yt-name { font-size: 1.4rem; color: #111; text-decoration: none; }
+.yt-stats { font-size: .9rem; color: #666; margin: .25rem 0 0; }
+.yt-subscribe {
+  margin-left: auto; display: inline-flex; align-items: stretch;
+  border: 1px solid #ccc; border-radius: 2px; font-size: .9rem; text-decoration: none; overflow: hidden;
+}
+.yt-subscribe .yt-red { display: inline-flex; align-items: center; gap: .35rem; background: #f00; color: #fff; padding: .35rem .6rem; font-weight: 600; }
+.yt-subscribe .yt-count { display: inline-flex; align-items: center; padding: .35rem .6rem; color: #333; background: #fff; }
+.video { margin-top: 1.75rem; }
+.video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; border-radius: 4px; }
+.video-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.35rem; color: #111; margin: 1rem 0 .3rem; }
+.video-meta { color: #555; font-size: .95rem; margin: 0 0 .25rem; }
+
+/* ---------- Blog ---------- */
+.blog-card {
+  max-width: 1024px; margin: 0 auto; padding: 2.5rem;
+  background: var(--card); border: 1px solid var(--muted); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+  font-size: 1.125rem;
+}
+.blog-kicker { text-transform: uppercase; letter-spacing: .1em; color: var(--primary); font-size: .95rem; margin: 0 0 .25rem; }
+.blog-card h3 { font-size: 2rem; font-weight: 600; border-bottom: 2px solid var(--primary); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+
+/* ---------- Liedteksten ---------- */
+.song { padding: 2.5rem 2rem; margin-bottom: 2.5rem; }
+.song h3 { font-size: 1.9rem; font-weight: 500; text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: .6rem; margin-bottom: 2rem; }
+.liedtekst {
+  font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; line-height: 1.85;
+  text-align: center; white-space: pre-line;            /* regels en witregels uit de tekst blijven staan */
+}
+.btn-outline {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1.5px solid var(--primary); color: var(--primary); background: #fff;
+  border-radius: var(--radius); padding: .7rem 1.25rem; font-weight: 500; cursor: pointer; text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.meer-liedteksten { text-align: center; }
+.meer-liedteksten > summary { list-style: none; }
+.meer-liedteksten > summary::-webkit-details-marker { display: none; }
+.meer-liedteksten[open] > summary .icon { transform: rotate(180deg); }
+.meer-liedteksten .song { text-align: left; margin-top: 2.5rem; }
+
+/* ---------- Gallerij (Instagram-look) ---------- */
+.ig-header { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.ig-avatar { width: 64px; height: 64px; border-radius: 50%; }
+.ig-stats { display: flex; gap: 1.25rem; text-align: center; font-size: .9rem; }
+.ig-stats strong { display: block; font-size: 1.05rem; }
+.ig-follow { display: inline-flex; align-items: center; gap: .5rem; background: #0095f6; color: #fff; border-radius: .5rem; padding: .6rem 1.1rem; font-weight: 600; text-decoration: none; }
+.ig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.ig-post { display: block; border: 1px solid #e5e5e5; border-radius: .75rem; overflow: hidden; background: #fff; text-decoration: none; color: #222; }
+.ig-post > img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.ig-post-head { display: flex; align-items: center; gap: .6rem; padding: .75rem; font-size: .9rem; }
+.ig-post-head img { width: 32px; height: 32px; border-radius: 50%; }
+.ig-post-head time { color: #666; margin-left: auto; }
+.ig-caption { display: block; padding: .75rem; font-size: .95rem; line-height: 1.4; }
+
+/* ---------- Winkel ---------- */
+.product { margin-bottom: 2.5rem; }
+.product-img { background: #fff; display: flex; justify-content: center; }
+.product-img--grey { background: #dcdcdc; }
+.product-img img { width: 100%; max-height: 720px; object-fit: contain; }
+.product-body { background: var(--card); padding: 2rem 1.75rem; }
+.product h3 { font-size: 1.75rem; font-weight: 500; margin-bottom: .5rem; }
+.price { font-size: 1.4rem; margin: 0 0 .5rem; }
+.product-note { font-size: .95rem; margin: 0; }
+.product-cta { text-align: center; font-size: 1.05rem; }
+
+/* ---------- Agenda (kalender-look) ---------- */
+.agenda-card { padding: 1.25rem; border: 1px solid var(--muted); }
+.agenda-head, .agenda-month {
+  margin: 0; background: linear-gradient(90deg, var(--agenda-green-1), var(--agenda-green-2));
+}
+.agenda-head { color: var(--agenda-yellow); font-weight: 800; font-size: 2rem; text-align: center; padding: .9rem 1rem; }
+.agenda-month { color: #111; font-weight: 800; font-size: 1.25rem; padding: .9rem 1.1rem; }
+.event { display: grid; grid-template-columns: 96px 1fr; background: var(--agenda-blue); color: #fff; border: 1px solid #d94a4a; }
+.event-date {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background: var(--agenda-yellow); color: var(--agenda-red);
+  text-transform: uppercase; font-size: .75rem; font-weight: 700; padding: .6rem .4rem; line-height: 1.2;
+}
+.event-date b { font-size: 1.9rem; line-height: 1.1; }
+.event-body { padding: 1.1rem 1.5rem; }
+.event h3 { font-family: var(--font-sans); color: #fff; font-size: 1.9rem; font-weight: 800; margin-bottom: .6rem; }
+.pills { margin: 0; }
+.pill {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(255, 255, 255, .14); color: var(--agenda-yellow);
+  border-radius: 999px; padding: .3rem .8rem; font-size: .95rem; margin: 0 .5rem .5rem 0;
+}
+.pill .icon { width: 1em; height: 1em; }
+.event-link { margin: .5rem 0 0; font-size: .9rem; }
+.event-link a { color: var(--agenda-yellow); text-decoration: none; }
+.event-link a:hover { text-decoration: underline; }
+
+/* ---------- Contact ---------- */
+.contact-wrap { max-width: 775px; margin: 0 auto; }
+.contact-wrap h3 { font-size: 1.9rem; font-weight: 500; border-left: 4px solid var(--primary); padding-left: 1rem; margin-bottom: 1.5rem; }
+.form-card { background: var(--card); border: 2px solid var(--primary); border-radius: var(--radius-lg); padding: 2.5rem; }
+.field { margin-bottom: 1.25rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+label { display: block; font-weight: 700; font-size: 1.1rem; margin-bottom: .5rem; }
+.req { color: var(--danger); margin-left: .25rem; }
+input, select, textarea {
+  width: 100%; font: inherit; font-size: 1.05rem; color: var(--fg);
+  background: var(--input-bg); border: 0; border-radius: var(--radius); padding: 1rem 1.1rem;
+}
+select { background: #fff; border: 1px solid var(--border); }
+textarea { min-height: 100px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+::placeholder { color: var(--primary); opacity: .8; }
+.btn-submit {
+  width: 100%; background: var(--primary); color: #fff; border: 0; border-radius: var(--radius);
+  padding: 1.1rem; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: .5rem; transition: background .2s;
+}
+.btn-submit:hover { background: var(--primary-dark); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--mint); padding: 0 0 2.5rem; text-align: center; }
+.site-footer hr { border: 0; border-top: 1px solid var(--muted); margin: 0 0 3rem; }
+.footer-text { font-size: 1.25rem; margin: 0 0 1.5rem; }
+ul.social { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin: 0 0 2.5rem; }
+.social a {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 2px solid var(--primary); color: var(--primary); border-radius: var(--radius);
+  padding: .6rem 1.1rem; font-weight: 500; text-decoration: none; transition: background .2s, color .2s;
+}
+.social a:hover { background: var(--primary); color: #fff; }
+.copyright { color: var(--primary); font-size: .95rem; margin: 0; }
+
+/* ---------- Mobiel ---------- */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  main > section { padding: 56px 0; }
+  .site-header { position: static; }     /* op mobiel niet vastplakken: scheelt schermruimte */
+  .nav { min-height: 0; justify-content: center; }
+  .nav-links { margin: 0 auto; justify-content: center; gap: .25rem 1rem; font-size: .95rem; }
+  .hero { padding-top: 32px; }
+  .hero-title { font-size: 2.5rem; }
+  .hero-text { font-size: 1.1rem; }
+  .btn { font-size: 1.1rem; padding: .9rem 1.4rem; }
+  .section-title { font-size: 2.75rem; }
+  .about-text { font-size: 1.1rem; }
+  .grid-2 { grid-template-columns: 1fr; gap: 0; }
+  .form-card, .blog-card { padding: 1.5rem; }
+  .song { padding: 1.75rem 1rem; }
+  .liedtekst { font-size: 1.1rem; }
+  .event { grid-template-columns: 72px 1fr; }
+  .event h3 { font-size: 1.35rem; }
+  .agenda-head { font-size: 1.5rem; }
+  .yt-subscribe { margin-left: 0; }
+}
