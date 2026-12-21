@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De Narrentiefjes – Vrolijke protestliedjes</title>
+  <meta name="description" content="De Narrentiefjes zijn Ferenc en Robbert, een zangduo dat vrolijke protestliedjes zingt over allerhande gezellige rampspoed. Video's, liedteksten, blog, agenda, winkel en boekingen.">
+  <link rel="canonical" href="https://denarrentiefjes.nl/">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <!-- Social / Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="De Narrentiefjes">
+  <meta property="og:title" content="De Narrentiefjes – Vrolijke protestliedjes">
+  <meta property="og:description" content="Ferenc en Robbert zingen vrolijke protestliedjes over allerhande gezellige rampspoed. Boek ze voor uw evenement.">
+  <meta property="og:url" content="https://denarrentiefjes.nl/">
+  <meta property="og:image" content="https://denarrentiefjes.nl/images/social-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Voor AI/LLM's: platte Markdown-versie van alle inhoud, zie /llms.txt -->
+  <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt – inhoudsopgave voor AI">
+
+  <!-- Enige externe bron: het kop-lettertype (Dancing Script) uit het Figma-design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Gestructureerde data (schema.org) zodat zoekmachines en AI de band, de agenda en de winkel begrijpen -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MusicGroup",
+        "@id": "https://denarrentiefjes.nl/#band",
+        "name": "De Narrentiefjes",
+        "alternateName": "Narrentiefjes",
+        "url": "https://denarrentiefjes.nl/",
+        "logo": "https://denarrentiefjes.nl/images/logo.png",
+        "image": "https://denarrentiefjes.nl/images/hero.jpg",
+        "description": "Exclusief zangduo (Ferenc en Robbert) dat vrolijke protestliedjes zingt over allerhande gezellige rampspoed.",
+        "genre": ["Protestlied", "Kleinkunst", "Nederlandstalig", "Humor"],
+        "inLanguage": "nl",
+        "member": [
+          { "@type": "Person", "name": "Ferenc", "description": "Zang en diverse instrumenten" },
+          { "@type": "Person", "name": "Robbert", "description": "Zang, akoestische gitaar en ukelele" }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=61565192272972",
+          "https://www.instagram.com/denarrentiefjes/",
+          "https://www.youtube.com/@DeNarrentiefjes"
+        ],
+        "event": [
+          { "@id": "https://denarrentiefjes.nl/#event-2026-10-24" },
+          { "@id": "https://denarrentiefjes.nl/#event-2026-11-29" }
+        ]
+      },
+      {
+        "@type": "MusicEvent",
+        "@id": "https://denarrentiefjes.nl/#event-2026-10-24",
+        "name": "Taribush wintertijd festival",
+        "startDate": "2026-10-24T10:00:00+02:00",
+        "endDate": "2026-10-24T22:00:00+02:00",
+        "performer": { "@id": "https://denarrentiefjes.nl/#band" }
+      },
+      {
+        "@type": "MusicEvent",
+        "@id": "https://denarrentiefjes.nl/#event-2026-11-29",
+        "name": "Verbindingsfestival Eigenwijs",
+        "startDate": "2026-11-29T10:00:00+01:00",
+        "endDate": "2026-11-29T18:00:00+01:00",
+        "url": "https://www.festivaleigenwijs.nl/",
+        "location": {
+          "@type": "Place",
+          "name": "Spectrum Schijndel",
+          "address": { "@type": "PostalAddress", "streetAddress": "Steeg 9", "postalCode": "5482 WN", "addressLocality": "Schijndel", "addressCountry": "NL" }
+        },
+        "performer": { "@id": "https://denarrentiefjes.nl/#band" }
+      },
+      {
+        "@type": "Product",
+        "name": "Onze debuut CD: De Narrentiefjes",
+        "image": "https://denarrentiefjes.nl/images/cd-cover.png",
+        "brand": { "@id": "https://denarrentiefjes.nl/#band" },
+        "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "EUR", "availability": "https://schema.org/PreOrder" }
+      },
+      {
+        "@type": "Product",
+        "name": "Band T-shirt",
+        "description": "100% biologisch katoenen t-shirt met origineel De Narrentiefjes-artwork. Verkrijgbaar in maten S t/m XXL.",
+        "image": "https://denarrentiefjes.nl/images/tshirt.jpg",
+        "brand": { "@id": "https://denarrentiefjes.nl/#band" },
+        "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock" }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body id="top">
+<a class="skip" href="#main">Ga naar de inhoud</a>
+
+<!-- ===================== NAVIGATIE ===================== -->
+<header class="site-header">
+  <nav class="nav container" aria-label="Hoofdmenu">
+    <a class="brand" href="#top">
+      <img src="images/logo.png" alt="" width="56" height="56">
+      <span>De Narrentiefjes</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#over">Over</a></li>
+      <li><a href="#playlist">Video's</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#liedteksten">Liedteksten</a></li>
+      <li><a href="#gallerij">Gallerij</a></li>
+      <li><a href="#winkel">Winkel</a></li>
+      <li><a href="#kalender">Agenda</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" aria-labelledby="site-title">
+    <div class="container">
+      <h1 id="site-title" class="hero-title">De Narrentiefjes</h1>
+      <p class="hero-tagline">Vrolijke protestliedjes</p>
+      <p class="hero-text">De Narrentiefjes zijn Ferenc en Robbert, een exclusief zangduo dat vrolijke protestliedjes zingt over allerhande gezellige rampspoed. Wilt u ook getuigen zijn van onze locale tot globale ellende? Dan zetten wij ook graag bij u onze voet tussen de deur om onze blijde boodschap bij u aan huis te doen. Neem hiertoe gerust contact op via ons contactformulier. Voldoende wc papier is gewenst.</p>
+      <a class="btn" href="#contact">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Maak verbinding met ons <span aria-hidden="true">❤️</span>
+      </a>
+      <figure class="hero-figure">
+        <img src="images/hero.jpg" alt="De Narrentiefjes live op het podium: Ferenc met gitaar en Robbert met ukelele" width="1392" height="690">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== OVER ONS ===================== -->
+  <section id="over" class="section--mint" aria-labelledby="over-title">
+    <div class="container">
+      <h2 id="over-title" class="section-title">Over ons</h2>
+
+      <div class="narrow about-text">
+        <p>Tadaa, daar zijn we dan.</p>
+        <p>Wij zijn Ferenc en Robbert en wij geloven in mensen, in vrije keus en de vrije wil.</p>
+        <p>Wij geloven dat de mens vooral naar zijn hart mag luisteren en dat het vrije woord een groot goed is ongeacht wat een ander daar van mag vinden.</p>
+        <p>Geen blad voor de mond en geen knikker aan de stront.</p>
+        <p class="quote">"Het leven is een feest!" zei ons moeder vroeger, "Je moet alleen zelf de slingers ophangen."</p>
+        <p>Of zoals Monty Python het leed relativeert:</p>
+        <p class="quote">"Cheer up, old bugger. Always look on the bright side of life!"</p>
+        <p>Maar. We vertellen je nu ook maar gewoon dat het leven soms ellendig is en de oude wereld moe verzucht.</p>
+        <p>En daarom hebben we muziek en humor hard nodig als pleistertje op de wonde daar waar wij mensjes struikelen of dommer als ezels ons een tweede maal aan dezelfde steen stoten.</p>
+        <ul class="list-plain genoeg">
+          <li>Genoeg oorlog.</li>
+          <li>Genoeg leugens.</li>
+          <li>Genoeg manipulatie.</li>
+          <li>Genoeg angst zaaien.</li>
+        </ul>
+        <p>Als we dat te serieus nemen blijft alles bij het oude liedje.</p>
+        <p>Er is genoeg "nieuws" om eindeloos grappige liedjes over te maken.</p>
+        <p>Tijd voor een nieuwe oogst.</p>
+        <p>Laat het leven ons verwonderen, laten we zingen, dansen, proosten, lachen, huilen, liefhebben met hart en ziel, laten we een nieuw verhaal bezingen over de oude wereld met ons duo:</p>
+        <p class="shout">De Narrentiefjes!</p>
+        <p class="signed">Was getekend: Ferenc en Robbert</p>
+      </div>
+
+      <div class="members">
+        <article class="card member">
+          <img src="images/ferenc.jpg" alt="Portret van Ferenc, zingend met mondharmonica en gitaar" width="680" height="612">
+          <div class="member-body">
+            <h3>Ferenc</h3>
+            <p class="role">Zang en diverse instrumenten</p>
+            <p>Ferenc zingt al 35 jaar zijn eigen wijsjes die hij zelf begeleidt met gitaar, (contra)bas, ukelele, keyboards en diverse percussie instrumenten.</p>
+            <details class="lees-meer">
+              <summary>Lees meer</summary>
+              <!-- TODO: plak hier de volledige biografie van Ferenc (uit AboutSection.tsx) -->
+              <p class="todo">Hier komt de volledige biografie van Ferenc.</p>
+            </details>
+          </div>
+        </article>
+
+        <article class="card member">
+          <img src="images/robbert.jpg" alt="Portret van Robbert, zingend achter de microfoon" width="680" height="612">
+          <div class="member-body">
+            <h3>Robbert</h3>
+            <p class="role">Zang, akoestische gitaar en ukelele</p>
+            <p>Robbert is een rijk bedeeld man. Als vader van twee prachtkinderen en een geweldige vrouw woonachtig in hartje Nederland - Utrecht.</p>
+            <details class="lees-meer">
+              <summary>Lees meer</summary>
+              <!-- TODO: plak hier de volledige biografie van Robbert (uit AboutSection.tsx) -->
+              <p class="todo">Hier komt de volledige biografie van Robbert.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIDEO'S (YouTube) ===================== -->
+  <section id="playlist" aria-labelledby="video-title">
+    <div class="container">
+      <h2 id="video-title" class="visually-hidden">Video's</h2>
+
+      <!-- Kanaalbalk, nagebouwd naar het YouTube-widget uit het design -->
+      <div class="yt-header">
+        <a href="https://www.youtube.com/@DeNarrentiefjes" target="_blank" rel="noopener">
+          <img class="yt-avatar" src="images/logo.png" alt="" width="84" height="84">
+        </a>
+        <div>
+          <a class="yt-name" href="https://www.youtube.com/@DeNarrentiefjes" target="_blank" rel="noopener">De Narrentiefjes</a>
+          <!-- Statische cijfers uit het design; pas aan of verwijder (zie README) -->
+          <p class="yt-stats">90 Subscribers &bull; 26 Videos &bull; 23K Views</p>
+        </div>
+        <a class="yt-subscribe" href="https://www.youtube.com/@DeNarrentiefjes?sub_confirmation=1" target="_blank" rel="noopener">
+          <span class="yt-red">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.8 4 12 4 12 4s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6z" fill="currentColor" stroke="none"/><path d="M9.8 15.5V8.5l6 3.5z" fill="#fff" stroke="none"/></svg>
+            YouTube
+          </span>
+          <span class="yt-count">90</span>
+        </a>
+      </div>
+
+      <!-- Nieuwste video. Vervang de video-ID (na /embed/) als er een nieuwere is. -->
+      <article class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/rP16-BBCRIg" title="De Narrentiefjes - Zonder boer geen voer" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <h3 class="video-title">De Narrentiefjes - Zonder boer geen voer</h3>
+        <p class="video-meta"><time datetime="2026-07-12">12-7-2026</time> &bull; 04:04 &bull; Protestlied over de boeren en het stikstofbeleid.</p>
+        <p class="video-meta">Muziek, mix en mastering: Dennis Sleutjes &bull; Geproduceerd door Ferenc Honkoop &bull; &copy; De Narrentiefjes 2026</p>
+        <p class="video-meta"><a href="https://www.youtube.com/watch?v=rP16-BBCRIg" target="_blank" rel="noopener">Bekijk op YouTube</a> &middot; <a href="https://www.youtube.com/@DeNarrentiefjes" target="_blank" rel="noopener">Alle video's op ons kanaal</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== BLOG ===================== -->
+  <section id="blog" aria-labelledby="blog-title">
+    <div class="container">
+      <h2 id="blog-title" class="section-title">Blog</h2>
+      <p class="section-sub">Nieuws en verhalen van de Narrentiefjes</p>
+
+      <article class="blog-card">
+        <p class="blog-kicker">Blog #1 &mdash; Robbert</p>
+        <h3>We hebben er zin an!</h3>
+        <p>We hebben er zin an! Waar an? Nou, in oktober komt onze eerste CD uit!</p>
+        <details class="lees-meer lees-meer--center">
+          <summary>Lees meer</summary>
+          <!-- TODO: plak hier de volledige blogtekst (uit BlogSection.tsx) -->
+          <p class="todo">Hier komt de volledige blogtekst.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== LIEDTEKSTEN & VERHALEN ===================== -->
+  <section id="liedteksten" class="section--mint" aria-labelledby="lied-title">
+    <div class="container">
+      <h2 id="lied-title" class="section-title">Liedteksten &amp; Verhalen</h2>
+      <p class="section-sub">Ontdek onze liedteksten en blijf op de hoogte van ons laatste nieuws</p>
+
+      <article class="card song">
+        <h3>Daddy Trump In Davos</h3>
+        <!-- TODO: plak hier de liedtekst (uit MusicSection.tsx). Regels en witregels blijven staan dankzij white-space: pre-line. -->
+        <div class="liedtekst todo">Plak hier de liedtekst van "Daddy Trump In Davos".</div>
+      </article>
+
+      <!-- Meer nummers: het design klapt extra liedteksten uit; hier gebeurt dat zonder JavaScript met <details>. -->
+      <details class="meer-liedteksten">
+        <summary class="btn-outline">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          Meer liedteksten
+        </summary>
+
+        <article class="card song">
+          <h3>Titel van het volgende nummer</h3>
+          <!-- TODO: kopieer dit <article>-blok voor elk extra nummer -->
+          <div class="liedtekst todo">Plak hier de liedtekst.</div>
+        </article>
+
+        <p class="center"><a class="btn-outline" href="#liedteksten">Terug naar het nieuwste nummer</a></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERIJ (Instagram) ===================== -->
+  <section id="gallerij" aria-labelledby="gallerij-title">
+    <div class="container">
+      <h2 id="gallerij-title" class="visually-hidden">Gallerij</h2>
+
+      <!-- Profielbalk, nagebouwd naar het Instagram-widget uit het design -->
+      <div class="ig-header">
+        <img class="ig-avatar" src="images/logo.png" alt="" width="64" height="64">
+        <div>
+          <strong>denarrentiefjes</strong><br>
+          <span class="muted">De_Narrentiefjes</span>
+        </div>
+        <!-- Statische cijfers uit het design; pas aan of verwijder (zie README) -->
+        <ul class="ig-stats list-plain">
+          <li><strong>21</strong> posts</li>
+          <li><strong>29</strong> followers</li>
+          <li><strong>24</strong> following</li>
+        </ul>
+        <a class="ig-follow" href="https://www.instagram.com/denarrentiefjes/" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Follow
+        </a>
+      </div>
+
+      <!-- Vier recente posts als statische foto's (images/gallerij-1..4.jpg); ieder blokje linkt naar Instagram. -->
+      <div class="ig-grid">
+        <a class="ig-post" href="https://www.instagram.com/denarrentiefjes/" target="_blank" rel="noopener">
+          <span class="ig-post-head"><img src="images/logo.png" alt="" width="32" height="32"> <strong>denarrentiefjes</strong> <time datetime="2026-07-18">18 juli</time></span>
+          <img src="images/gallerij-1.jpg" alt="Ferenc en Robbert op een hooibaal in boerenkleding" width="600" height="600">
+          <span class="ig-caption">Bekijk de hele video "Zonder boer geen voer" nu op YouTube.</span>
+        </a>
+        <a class="ig-post" href="https://www.instagram.com/denarrentiefjes/" target="_blank" rel="noopener">
+          <span class="ig-post-head"><img src="images/logo.png" alt="" width="32" height="32"> <strong>denarrentiefjes</strong> <time datetime="2026-07-12">12 juli</time></span>
+          <img src="images/gallerij-2.jpg" alt="Geel bord met tractor en de tekst 'zonder boer geen voer'" width="600" height="600">
+          <span class="ig-caption">Er gebeurt veel op ons platte landje en met onze natuur: de boeren worden uitverkocht.</span>
+        </a>
+        <a class="ig-post" href="https://www.instagram.com/denarrentiefjes/" target="_blank" rel="noopener">
+          <span class="ig-post-head"><img src="images/logo.png" alt="" width="32" height="32"> <strong>denarrentiefjes</strong> <time datetime="2026-06-27">27 juni</time></span>
+          <img src="images/gallerij-3.jpg" alt="Poster van amateurkunstfestival Gluren bij de Buren, 28 juni 2026" width="600" height="600">
+          <span class="ig-caption">De Narrentiefjes live op zondag 28 juni op het pleintje bij Rietspinner 2 te Leusden.</span>
+        </a>
+        <a class="ig-post" href="https://www.instagram.com/denarrentiefjes/" target="_blank" rel="noopener">
+          <span class="ig-post-head"><img src="images/logo.png" alt="" width="32" height="32"> <strong>denarrentiefjes</strong> <time datetime="2026-05-05">5 mei</time></span>
+          <img src="images/gallerij-4.jpg" alt="De Narrentiefjes live op het podium van De Loft in Tilburg" width="600" height="600">
+          <span class="ig-caption">11 april speelden de Narrentiefjes in De Loft tijdens het Tilburg Maakt festival.</span>
+        </a>
+      </div>
+      <p class="center"><a class="btn-outline" href="https://www.instagram.com/denarrentiefjes/" target="_blank" rel="noopener">Bekijk alle foto's op Instagram</a></p>
+    </div>
+  </section>
+
+  <!-- ===================== WINKEL ===================== -->
+  <section id="winkel" aria-labelledby="winkel-title">
+    <div class="container">
+      <h2 id="winkel-title" class="section-title">Winkel</h2>
+
+      <article class="card product">
+        <div class="product-img">
+          <img src="images/cd-cover.png" alt="Hoes van de debuut-cd van De Narrentiefjes: het logo met narrenkap in een rode cirkel" width="1300" height="1300">
+        </div>
+        <div class="product-body">
+          <h3>Onze debuut CD: De Narrentiefjes</h3>
+          <p class="price">&euro; 10,00</p>
+          <p class="product-note">Binnenkort verkrijgbaar!</p>
+        </div>
+      </article>
+
+      <article class="card product">
+        <div class="product-img product-img--grey">
+          <img src="images/tshirt.jpg" alt="Wit T-shirt met het logo van De Narrentiefjes" width="1300" height="1300">
+        </div>
+        <div class="product-body">
+          <h3>Band T-shirt</h3>
+          <p class="price">&euro; 10,00</p>
+          <p class="product-note">100% biologisch katoenen t-shirt met origineel De Narrentiefjes-artwork. Verkrijgbaar in maten S t/m XXL.</p>
+        </div>
+      </article>
+
+      <p class="product-cta">Bestellen? Kies in het <a href="#contact">contactformulier</a> bij "Type aanvraag" voor <strong>Bestellen</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== AGENDA ===================== -->
+  <section id="kalender" aria-labelledby="agenda-title">
+    <div class="container">
+      <h2 id="agenda-title" class="section-title">Agenda kalender</h2>
+      <p class="section-sub">Bekijk al onze evenementen in de kalender</p>
+
+      <!-- Statische agenda, nagebouwd naar het kalender-widget uit het design.
+           Nieuw optreden toevoegen = één <article class="event"> kopiëren. -->
+      <div class="card agenda-card">
+        <div class="agenda">
+          <p class="agenda-head">De Narrentiefjes</p>
+
+          <p class="agenda-month">oktober 2026</p>
+          <article class="event" id="event-2026-10-24">
+            <div class="event-date"><span>okt</span><b>24</b><span>za</span></div>
+            <div class="event-body">
+              <h3>Taribush wintertijd festival</h3>
+              <p class="pills">
+                <span class="pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><time datetime="2026-10-24T10:00">10:00</time> - <time datetime="2026-10-24T22:00">22:00</time></span>
+              </p>
+            </div>
+          </article>
+
+          <p class="agenda-month">november 2026</p>
+          <article class="event" id="event-2026-11-29">
+            <div class="event-date"><span>nov</span><b>29</b><span>zo</span></div>
+            <div class="event-body">
+              <h3>Verbindingsfestival Eigenwijs</h3>
+              <p class="pills">
+                <span class="pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><time datetime="2026-11-29T10:00">10:00</time> - <time datetime="2026-11-29T18:00">18:00</time></span>
+                <span class="pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Spectrum Schijndel, Steeg 9, 5482 WN Schijndel, Nederland</span>
+              </p>
+              <p class="event-link"><a href="https://www.festivaleigenwijs.nl/" target="_blank" rel="noopener">www.festivaleigenwijs.nl</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="section--mint" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 id="contact-title" class="section-title">Contact</h2>
+
+      <div class="contact-wrap">
+        <h3>Boeken / Aanvraag</h3>
+
+        <!-- Een statische site kan zelf geen e-mail versturen.
+             Zet in action= de URL van je formulierdienst (bijv. Formspree, Web3Forms, Basin) of een n8n-webhook.
+             Zie README.md voor de opties. -->
+        <form class="form-card" action="#" method="post">
+          <div class="field">
+            <label for="naam">Naam <span class="req" aria-hidden="true">*</span></label>
+            <input id="naam" name="naam" type="text" autocomplete="name" required>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="telefoon">Telefoon</label>
+              <input id="telefoon" name="telefoon" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="type">Type aanvraag <span class="req" aria-hidden="true">*</span></label>
+            <select id="type" name="type" required>
+              <option value="Boeking">Boeking</option>
+              <option value="Bestellen">Bestellen</option>
+              <option value="Overige vragen">Overige vragen</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bericht">Bericht <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bericht" name="bericht" rows="3" placeholder="Vertel ons over jouw evenement of vraag..." required></textarea>
+          </div>
+          <button class="btn-submit" type="submit">Bericht versturen</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <hr>
+    <p class="footer-text">Volg ons op sociale media voor updates en kijkjes achter de schermen</p>
+    <ul class="social list-plain">
+      <li><a href="https://www.facebook.com/profile.php?id=61565192272972" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8z" fill="currentColor" stroke="none"/></svg>Facebook</a></li>
+      <li><a href="https://www.instagram.com/denarrentiefjes/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></li>
+      <li><a href="https://www.youtube.com/@DeNarrentiefjes" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>YouTube</a></li>
+    </ul>
+    <p class="copyright">&copy; 2026 De Narrentiefjes. Alle rechten voorbehouden.</p>
+  </div>
+</footer>
+
+</body>
+</html>
